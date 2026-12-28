@@ -25,7 +25,7 @@ const (
 	SrcGuide    = "BIS Guidelines for Jewellers, Doc HM/Jeweller/Guideline/2, July 2026, clause 7.3, https://www.bis.gov.in/wp-content/uploads/2026/07/Guidelines-for-Jewellers.pdf, read 2026-12-29"
 	SrcFees     = "BIS revised hallmarking fees from 2026-09-14: gold Rs 75 per article, minimum Rs 200 per consignment, plus tax, https://www.scconline.com/blog/post/2026/09/18/bis-revises-hallmarking-fees-for-gold-and-silver-articles/, checked 2026-12-22"
 	SrcDistrict = "Compulsory gold hallmarking covers 398 districts in 26 States and UTs under the Fourth Amendment Order, S.O. 5997(E), 2 November 2026, https://scconline.com/blog/post/2026/11/14/gold-hallmarking-district-list-fourth-amendment-order-2026, checked 2026-12-22. This tool does not carry the district list: check your own district against the order."
-	SrcOldStock = "Old stock carrying the earlier hallmark without a HUID must be re-hallmarked with a HUID before sale (Open MSME law check of 2026-12-22, from https://www.bis.gov.in/hallmarking-jewellers/?lang=en)"
+	SrcOldStock = "Old stock carrying the earlier hallmark without a HUID must be re-hallmarked with a HUID before sale: BIS, Hallmarking - Jewellers FAQ 23 (amendment orders of 3 and 31 March 2023), https://www.bis.gov.in/hallmarking-jewellers/?lang=en, read 2026-12-29"
 )
 
 // Grades are the BIS gold grades, highest first.

@@ -57,6 +57,11 @@ type LotState struct {
 	Outstanding  []int         `json:"outstanding"`
 	ChargedPaise int64         `json:"chargedPaise"`
 	ChargedKnown bool          `json:"chargedKnown"` // every return gave a charge
+	// PiecesBack counts the pieces in the returns so far, and SharePaise is the
+	// charge per piece back, rounded half-up: what was charged is for what came
+	// back, so a partial return is never spread over pieces still at the AHC.
+	PiecesBack int   `json:"piecesBack"`
+	SharePaise int64 `json:"sharePaise"`
 }
 
 // State is everything derived from the register. Nothing in it is stored.
@@ -398,6 +403,12 @@ func (st *State) applyReturn(seq int, e Entry, recorded Date) {
 		ls.ChargedKnown = false
 	} else {
 		ls.ChargedPaise += *r.ChargedPaise
+	}
+	ls.PiecesBack += len(r.Outcomes)
+	ls.SharePaise = 0
+	if ls.ChargedKnown {
+		n := int64(ls.PiecesBack)
+		ls.SharePaise = (2*ls.ChargedPaise + n) / (2 * n)
 	}
 }
 

@@ -362,9 +362,8 @@
     var l = p.lot ? S.state.lots.filter(function (x) { return x.id === p.lot; })[0] : null;
     if (p.status !== "hallmarked") { how.textContent = "Not hallmarked, so no hallmarking charge goes on the bill."; return; }
     if (l && l.chargedKnown && l.returns.length) {
-      var n = l.lot.pieces.length, share = Math.floor((2 * l.chargedPaise + n) / (2 * n));
-      $("s-charge").value = plainRupees(share);
-      how.textContent = "Lot #" + l.id + " was charged " + rupees(l.chargedPaise) + " for " + n + " pieces: " + rupees(share) + " each, rounded half-up to the paisa. Change it if you charge differently.";
+      $("s-charge").value = plainRupees(l.sharePaise);
+      how.textContent = "Lot #" + l.id + " was charged " + rupees(l.chargedPaise) + " for the " + l.piecesBack + " pieces back so far: " + rupees(l.sharePaise) + " each, rounded half-up to the paisa. Change it if you charge differently.";
     } else if (l) {
       $("s-charge").value = plainRupees(l.lot.feePerArticlePaise);
       how.textContent = "The AHC's charge for lot #" + l.id + " is not recorded, so this is the per-article fee in force when it was sent. The lot minimum may have made it more.";

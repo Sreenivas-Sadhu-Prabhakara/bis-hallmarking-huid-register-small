@@ -352,3 +352,31 @@ func TestCSVGuardsFormulas(t *testing.T) {
 		t.Fatal(out.String())
 	}
 }
+
+// Review: the charge offered for the bill was the lot's charge so far divided
+// by every piece sent, so two of four pieces back for Rs 150 put Rs 37.50 on
+// the bill instead of Rs 75.00. The share is per piece back.
+func TestChargeShareIsPerPieceBack(t *testing.T) {
+	b := newBook(t)
+	b.must(Entry{Kind: KindSettings, Settings: ptr(covered())})
+	var ids []int
+	for _, tag := range []string{"A1", "A2", "A3", "A4"} {
+		ids = append(ids, b.must(Entry{Kind: KindPiece, Piece: ptr(gold(tag, 10_000))}))
+	}
+	lot := b.must(Entry{Kind: KindLot, Lot: &Lot{AHC: "Centre X", SentOn: "2026-12-20", Pieces: ids}})
+	b.must(Entry{Kind: KindReturn, Return: &Return{Lot: lot, ReturnedOn: "2026-12-20", ChargedPaise: i64(150_00),
+		Outcomes: []Outcome{{Piece: ids[0], Result: "hallmarked", HUID: "AB12C3"}, {Piece: ids[1], Result: "hallmarked", HUID: "AB12C4"}}}})
+	if l := b.state().LotByID(lot); l.PiecesBack != 2 || l.SharePaise != 75_00 {
+		t.Fatalf("partial return: %d back, share %d", l.PiecesBack, l.SharePaise)
+	}
+	b.must(Entry{Kind: KindReturn, Return: &Return{Lot: lot, ReturnedOn: "2026-12-20", ChargedPaise: i64(100_00),
+		Outcomes: []Outcome{{Piece: ids[2], Result: "hallmarked", HUID: "AB12C5"}}}})
+	if l := b.state().LotByID(lot); l.PiecesBack != 3 || l.SharePaise != 83_33 { // Rs 250 / 3 = 83.333...
+		t.Fatalf("after a second return: %d back, share %d", l.PiecesBack, l.SharePaise)
+	}
+	b.must(Entry{Kind: KindReturn, Return: &Return{Lot: lot, ReturnedOn: "2026-12-20",
+		Outcomes: []Outcome{{Piece: ids[3], Result: "failed", Reason: "purity short"}}}})
+	if l := b.state().LotByID(lot); l.ChargedKnown || l.SharePaise != 0 {
+		t.Fatalf("a return with no charge must not leave a share: %+v", l)
+	}
+}
