@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>BIS Hallmarking (HUID) Register for Small Jewelers · Open MSME</title>
+<meta name="description" content="A free, offline per-piece hallmarking register for small gold jewellers in India: log each article, send lots to the hallmarking centre, record the HUIDs that come back, see which stock may be sold, and print the purity disclosure for the bill.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> HUID Register <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Craft · gold jewellers · India</p>
+    <h1>A hallmarking register for the small gold jeweller</h1>
+    <p class="lede">Every gold article on one register. You record what went to the Assaying &amp; Hallmarking Centre, what came back with which HUID, which old stock still carries a hallmark without one, and which pieces may be sold. When a piece is sold you get the purity lines the bill must carry. It runs on your own computer and sends nothing anywhere.</p>
+    <div class="who">
+      <span class="pill">Goldsmiths, karigars, single-counter jewellers</span>
+      <span class="pill reg">BIS Act 2016 · BIS (Hallmarking) Regulations · IS 1417</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>One record per piece</h3><p>Tag, description, grade (14K to 24K, and 9K), gross and net weight in exact milligrams, kind of article, an optional photo, and the hallmark already on it: none, an old one without a HUID, or a HUID.</p></div>
+      <div class="feat"><h3>Lots to the AHC</h3><p>Group pieces into a submission. The expected charge is per article but never under the minimum per consignment, and it is frozen into the lot when it is sent.</p></div>
+      <div class="feat"><h3>What came back</h3><p>A HUID for each piece that was hallmarked, or the reason it was not. A lot may come back in parts, and the tool keeps count of what is still out.</p></div>
+      <div class="feat"><h3>May it be sold?</h3><p>Each piece gets a verdict with its reasons: hallmarked, not compulsory (and why), needs a HUID, or <em>cannot say</em> until you answer the question it depends on.</p></div>
+      <div class="feat"><h3>Disclosure at the sale</h3><p>Net weight, carat and fineness, the hallmark and HUID, the hallmarking charge, and the line BIS requires saying the purity can be verified at any BIS-recognised AHC. Frozen with the sale.</p></div>
+      <div class="feat"><h3>A trail that cannot be quietly changed</h3><p>Append-only. A correction is a new entry naming the one it replaces. The entries are hash-chained, and "Check the chain" names the entry where a saved file was changed.</p></div>
+    </div>
+
+    <h2>A worked example (made up)</h2>
+    <p>The shop, the pieces and the HUIDs below are invented to show the arithmetic. Do not copy them.</p>
+    <p>A shop in a district it has checked against the latest order and found covered, with turnover above Rs 40 lakh, logs four pieces:</p>
+    <pre tabindex="0"><code>B-101  plain bangle  22K  gross 12.500 g  net 12.500 g  never hallmarked  -> needs a HUID
+R-7    stone ring    18K  gross  3.240 g  net  2.980 g  never hallmarked  -> needs a HUID
+E-2    small studs   22K  gross  1.850 g  net  1.700 g  never hallmarked  -> not compulsory: under 2 g
+L-9    old chain     22K  gross  8.000 g  net  8.000 g  old hallmark      -> needs a HUID (re-hallmark)</code></pre>
+    <p>It sends B-101, R-7 and L-9 in one lot. Expected charge: 3 × Rs 75 = Rs 225. That is above the Rs 200 minimum per consignment, so it stays Rs 225, plus tax. Two pieces alone would have been 2 × Rs 75 = Rs 150, which the minimum raises to Rs 200. The lot comes back with B-101 hallmarked as AB12CD and L-9 as XY9876. R-7 was not hallmarked (short in fineness), so it may not be sold as 18K. The AHC charged Rs 225 for three pieces, which is Rs 75.00 a piece. Selling B-101 on bill GB/26/0412 gives:</p>
+    <pre tabindex="0"><code>Article: plain bangle [tag B-101]
+Net weight of gold: 12.500 g (gross 12.500 g)
+Purity: 22 carat, fineness 916
+Hallmark: BIS mark, 22K916, HUID AB12CD
+Hallmarking charges: Rs 75.00
+The consumer can get the purity of the hallmarked jewellery/artefacts verified from any of the BIS recognized Assaying &amp; Hallmarking Centres.
+The HUID can be checked with the 'Verify HUID' feature of the BIS Care app.</code></pre>
+
+    <h2>The rules it uses</h2>
+    <ul>
+      <li><strong>Grades:</strong> IS 1417 lists six gold caratages: 14K 585, 18K 750, 20K 833, 22K 916, 23K 958 and 24K 995 (<a href="https://www.bis.gov.in/hallmarking-overview/hallmarking-faqs/hallmarking-faq/?lang=en">BIS Hallmarking FAQ</a>). Sources disagree on whether 9 carat is compulsory, so you set that yourself.</li>
+      <li><strong>Where it applies:</strong> compulsory gold hallmarking covers 398 districts under the Fourth Amendment Order, S.O. 5997(E), 2 November 2026. The tool does not carry the district list. You check your own district and record the answer and the order you checked against.</li>
+      <li><strong>Exemptions:</strong> turnover up to Rs 40 lakh, articles under 2 grams, Kundan, Polki and Jadau, gold watches and fountain pens, and others BIS lists (<a href="https://www.bis.gov.in/hallmarking-jewellers/?lang=en">BIS Hallmarking - Jewellers</a>). Under 2 grams is judged on gross weight, the stricter reading. An exemption you state in your own words is shown as unchecked.</li>
+      <li><strong>Old stock:</strong> a piece with the earlier hallmark and no HUID must be re-hallmarked with a HUID before sale.</li>
+      <li><strong>Fees:</strong> gold Rs 75 per article, minimum Rs 200 per consignment, plus tax, from 14 September 2026. You can edit these figures, and the tool says when yours differ from the sourced ones.</li>
+      <li><strong>The bill:</strong> description, net weight, purity in carat and fineness, and hallmarking charges, plus the line saying the purity can be verified at any BIS-recognised AHC (<a href="https://www.bis.gov.in/wp-content/uploads/2026/07/Guidelines-for-Jewellers.pdf">BIS Guidelines for Jewellers, July 2026, clause 7.3</a>). BIS says a HUID on the bill and a HUID register are voluntary. This register is your own record, not a statutory one.</li>
+    </ul>
+
+    <h2>What it does not do</h2>
+    <p>It does not talk to BIS, Manak Online or the BIS Care app. It cannot tell whether a HUID is genuine, only whether it is six letters or digits and not already on another piece. It does not make bills or work out GST: the <a href="https://sreenivas-sadhu-prabhakara.github.io/jewellery-stock-huid-making-charge/">Jewellery Stock, HUID &amp; Making-Charge Biller</a> does. It covers gold only, not silver. A verdict is the rules above applied to your answers. It never says you are compliant.</p>
+
+    <h2>Install and run</h2>
+    <pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/bis-hallmarking-huid-register-small
+cd bis-hallmarking-huid-register-small
+go build .
+./bis-hallmarking-huid-register-small -addr 127.0.0.1:8080 -data ./bis-hallmarking-huid-register-small-data.json</code></pre>
+    <p>Then open <code>http://127.0.0.1:8080</code>. Everything is kept in the one data file, which only your user account can read. Copy it somewhere safe as your backup. Go 1.25 or later, standard library only.</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+<script src="assets/ui.js"></script>
+</body>
+</html>

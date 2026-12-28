@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>BIS Hallmarking (HUID) Register · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> HUID Register <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft · gold jewellers · India</p>
+    <h1>Hallmarking register for a small gold jeweller</h1>
+    <p class="lede">Every gold article on one register: its grade, weight and photo, the lot it went to the hallmarking centre in, the HUID it came back with, and whether it may be sold. When it is sold, the purity disclosure the bill must carry.</p>
+    <div class="who">
+      <span class="pill">Goldsmiths, karigars, single-counter jewellers</span>
+      <span class="pill reg">BIS Act 2016 · BIS (Hallmarking) Regulations · IS 1417</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="flash" id="chain-alert" role="alert" data-level="bad" hidden></p>
+  <p class="note" id="settings-alert" hidden></p>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="stock" aria-pressed="true">Stock</button>
+    <button type="button" data-tab="piece" aria-pressed="false">Log a piece</button>
+    <button type="button" data-tab="lots" aria-pressed="false">AHC lots</button>
+    <button type="button" data-tab="sell" aria-pressed="false">Sell</button>
+    <button type="button" data-tab="trail" aria-pressed="false">Trail</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- stock -->
+  <section class="card panel" id="panel-stock">
+    <h2>Stock by hallmarking status</h2>
+    <div class="counts" id="counts"></div>
+    <div id="problems"></div>
+    <div class="row2">
+      <div class="field">
+        <label for="filter">Show</label>
+        <select id="filter">
+          <option value="instock">In the shop (not sold, not at the AHC)</option>
+          <option value="needs">Needs a HUID before sale, or cannot say</option>
+          <option value="at-ahc">At the hallmarking centre</option>
+          <option value="hallmarked">Hallmarked</option>
+          <option value="legacy">Old hallmark, no HUID</option>
+          <option value="failed">Came back not hallmarked</option>
+          <option value="sold">Sold</option>
+          <option value="all">Everything</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="search">Find <span class="hint">tag, HUID or description</span></label>
+        <input type="text" id="search" autocomplete="off">
+      </div>
+    </div>
+    <div id="stock-list" class="list"></div>
+    <p class="empty" id="stock-empty" hidden></p>
+    <div class="btnrow"><a class="btn ghost" href="/api/register.csv" download>Download the register (CSV)</a></div>
+    <p class="note">A verdict here applies the rules this tool carries to <strong>your own answers</strong> in Settings. It is never a finding that you are compliant. An exemption you state is not checked. A HUID is recorded as you typed it: only BIS can say whether it is genuine. A customer can check it with "Verify HUID" in the BIS Care app.</p>
+  </section>
+
+  <!-- log a piece -->
+  <section class="card panel" id="panel-piece" hidden>
+    <h2 id="piece-title">Log a piece</h2>
+    <p class="note" id="piece-correcting" hidden></p>
+    <form id="piece-form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="p-tag">Tag <span class="hint">your own label on the piece</span></label><input type="text" id="p-tag" required placeholder="e.g. B-101" autocomplete="off"></div>
+        <div class="field"><label for="p-desc">Description</label><input type="text" id="p-desc" required placeholder="e.g. plain bangle"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="p-grade">Grade</label><select id="p-grade" required></select></div>
+        <div class="field"><label for="p-gross">Gross weight <span class="hint">grams, up to 3 places</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" id="p-gross" required placeholder="grams"><span class="suf">g</span></div></div>
+        <div class="field"><label for="p-net">Net gold weight <span class="hint">after stones etc.</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" id="p-net" required placeholder="grams"><span class="suf">g</span></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="p-origin">Hallmark on it now</label>
+          <select id="p-origin">
+            <option value="unmarked">None: never hallmarked</option>
+            <option value="legacy">An older hallmark with no HUID</option>
+            <option value="huid">Already has a HUID (bought in hallmarked)</option>
+          </select></div>
+        <div class="field" id="p-huid-field" hidden><label for="p-huid">HUID on the piece <span class="hint">six letters or digits</span></label><input type="text" id="p-huid" autocomplete="off" placeholder="six characters"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="p-type">Kind of article</label>
+          <select id="p-type">
+            <option value="none">Ordinary jewellery or artefact</option>
+            <option value="kundan-polki-jadau">Kundan, Polki or Jadau (exempt)</option>
+            <option value="watch-pen">Gold watch or fountain pen (exempt)</option>
+            <option value="other">Another exemption: I will say which</option>
+          </select></div>
+        <div class="field" id="p-exempt-field" hidden><label for="p-exempt">Which exemption <span class="hint">not checked by this tool</span></label><input type="text" id="p-exempt" placeholder="e.g. export to buyer's specification"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="p-photo">Photo <span class="hint">optional; kept in your data file</span></label><input type="file" id="p-photo" accept="image/jpeg,image/png"></div>
+        <div class="field"><label for="p-note">Note <span class="hint">optional</span></label><input type="text" id="p-note"></div>
+      </div>
+      <img id="p-photo-preview" class="thumb big" alt="Photo of the piece" hidden>
+      <div class="field" id="p-reason-field" hidden><label for="p-reason">Why this is being corrected <span class="hint">kept on the trail</span></label><input type="text" id="p-reason"></div>
+      <p class="hint" id="p-verdict-hint">Under 2 grams is judged on the <strong>gross</strong> weight, the stricter reading. Net weight is what goes on the bill.</p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="p-submit">Add to the register</button>
+        <button class="btn ghost" type="button" id="p-cancel" hidden>Cancel the correction</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- lots -->
+  <section class="card panel" id="panel-lots" hidden>
+    <h2>Send a lot to an Assaying &amp; Hallmarking Centre</h2>
+    <form id="lot-form" novalidate>
+      <div class="row3">
+        <div class="field"><label for="l-ahc">Hallmarking centre</label><input type="text" id="l-ahc" list="ahc-names" autocomplete="off" placeholder="name of the AHC"><datalist id="ahc-names"></datalist></div>
+        <div class="field"><label for="l-sent">Sent on <span class="hint">blank means today</span></label><input type="date" id="l-sent"></div>
+        <div class="field"><label for="l-req">Request number <span class="hint">optional</span></label><input type="text" id="l-req"></div>
+      </div>
+      <p class="hint" id="l-ahc-hint" hidden></p>
+      <fieldset class="picks"><legend>Pieces to send <span class="hint">not hallmarked, old hallmark, or came back not hallmarked</span></legend><div id="l-pieces"></div></fieldset>
+      <div class="result-primary"><div class="k">Expected hallmarking charge for this lot, before tax</div><div class="v" id="l-fee">Rs 0.00</div><div class="sub" id="l-fee-how"></div></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Record the lot as sent</button></div>
+    </form>
+    <h3 class="sub">Lots</h3>
+    <div id="lot-list" class="list"></div>
+    <p class="empty" id="lot-empty" hidden>No lot recorded yet.</p>
+  </section>
+
+  <!-- sell -->
+  <section class="card panel" id="panel-sell" hidden>
+    <h2>Sell a piece: the disclosure for the bill</h2>
+    <p class="hint">This tool does not make bills or work out GST. It writes the hallmarking lines your bill must carry and records the sale. For the bill itself, see the <a href="https://sreenivas-sadhu-prabhakara.github.io/jewellery-stock-huid-making-charge/">Jewellery Stock, HUID &amp; Making-Charge Biller</a>.</p>
+    <form id="sale-form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="s-piece">Piece</label><select id="s-piece"></select></div>
+        <div class="field"><label for="s-charge">Hallmarking charge on the bill <span class="hint">rupees</span></label><div class="inp has-pre"><span class="pre">Rs</span><input type="text" inputmode="decimal" id="s-charge" placeholder="as on your bill"></div></div>
+      </div>
+      <p class="hint" id="s-charge-how"></p>
+      <div class="row2">
+        <div class="field"><label for="s-bill">Bill number</label><input type="text" id="s-bill" autocomplete="off"></div>
+        <div class="field"><label for="s-date">Sold on <span class="hint">blank means today</span></label><input type="date" id="s-date"></div>
+      </div>
+      <div class="btnrow"><button class="btn ghost" type="button" id="s-preview">Show the disclosure</button><button class="btn primary" type="submit" id="s-record" disabled>Record the sale</button></div>
+    </form>
+    <div id="s-verdict"></div>
+    <div class="disclosure" id="s-disclosure" hidden><pre id="s-text" tabindex="0"></pre><div class="btnrow"><button class="btn ghost" type="button" id="s-print">Print the disclosure</button></div></div>
+    <h3 class="sub">Sales recorded</h3>
+    <div id="sale-list" class="list"></div>
+    <p class="empty" id="sale-empty" hidden>No sale recorded yet.</p>
+  </section>
+
+  <!-- trail -->
+  <section class="card panel" id="panel-trail" hidden>
+    <h2>The trail: every entry, in the order it was recorded</h2>
+    <p class="hint">Nothing here is edited or deleted. A correction is a new entry that names the one it replaces. Each entry is hash-chained to the one before it, so a change to the saved file shows up when the chain is checked.</p>
+    <div class="btnrow"><button class="btn ghost" type="button" id="t-verify">Check the chain</button></div>
+    <p id="t-result" class="flash" hidden></p>
+    <div id="trail-list" class="list trail"></div>
+    <p class="empty" id="trail-empty" hidden>The register is empty.</p>
+  </section>
+
+  <!-- settings -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Your answers and the figures in force</h2>
+    <p class="hint">Every "may it be sold?" verdict depends on these. Until you answer them, verdicts say <em>cannot say</em> and treat the piece as needing a HUID. A saved change is a new entry on the trail. It applies from then on and does not rewrite earlier entries.</p>
+    <form id="set-form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="g-shop">Shop name <span class="hint">optional</span></label><input type="text" id="g-shop"></div>
+        <div class="field"><label for="g-district">District of the shop</label><input type="text" id="g-district"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="g-covered">Is it under compulsory hallmarking?</label>
+          <select id="g-covered"><option value="unknown">Not checked yet</option><option value="yes">Yes, it is on the list</option><option value="no">No, it is not on the list</option></select></div>
+        <div class="field"><label for="g-order">Order you checked against</label><input type="text" id="g-order"></div>
+        <div class="field"><label for="g-checked">Checked on</label><input type="date" id="g-checked"></div>
+      </div>
+      <p class="hint" id="g-district-src"></p>
+      <div class="row2">
+        <div class="field"><label for="g-turnover">Your annual turnover, last financial year <span class="hint">rupees; blank if you would rather not say</span></label><div class="inp has-pre"><span class="pre">Rs</span><input type="text" inputmode="decimal" id="g-turnover"></div></div>
+        <div class="field"><label for="g-turnlimit">Turnover exemption, up to <span class="hint">rupees</span></label><div class="inp has-pre"><span class="pre">Rs</span><input type="text" inputmode="decimal" id="g-turnlimit"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="g-weight">Weight exemption, under <span class="hint">grams, gross</span></label><div class="inp has-suf"><input type="text" inputmode="decimal" id="g-weight"><span class="suf">g</span></div></div>
+        <div class="field"><label for="g-nine">Is 9 carat compulsory?</label>
+          <select id="g-nine"><option value="unknown">Not settled: decide later</option><option value="no">No: a voluntary grade</option><option value="yes">Yes: compulsory</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="g-fee">Hallmarking fee per gold article <span class="hint">rupees, before tax</span></label><div class="inp has-pre"><span class="pre">Rs</span><input type="text" inputmode="decimal" id="g-fee"></div></div>
+        <div class="field"><label for="g-min">Minimum per consignment <span class="hint">rupees, before tax</span></label><div class="inp has-pre"><span class="pre">Rs</span><input type="text" inputmode="decimal" id="g-min"></div></div>
+      </div>
+      <div id="g-diffs"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save these answers</button></div>
+    </form>
+    <h3 class="sub">Where the rules come from</h3>
+    <ul class="sources" id="g-sources"></ul>
+    <h3 class="sub">Gold grades (IS 1417)</h3>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Gold grades"><table class="breakdown"><thead><tr><th>Grade</th><th class="num">Fineness</th><th>Compulsory in a covered district</th></tr></thead><tbody id="g-grades"></tbody></table></div>
+  </section>
+
+  <p class="note">Data file: everything stays in the one JSON file shown at the top, readable only by your user account on this computer. Nothing is sent anywhere: this tool does not connect to BIS, Manak Online or the internet. Keep a copy of the file as your backup. Related tools: <a href="https://sreenivas-sadhu-prabhakara.github.io/jewellery-stock-huid-making-charge/">stock and billing</a>, <a href="https://sreenivas-sadhu-prabhakara.github.io/precious-material-issue-return-weight/">karigar issue and return by weight</a>.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

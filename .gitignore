@@ -1,0 +1,6 @@
+/bis-hallmarking-huid-register-small
+*-data.json
+*-data.json.tmp-*
+.tmp/
+.DS_Store
+*.swp
